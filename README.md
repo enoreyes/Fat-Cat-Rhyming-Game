@@ -7,7 +7,16 @@
 
 This was my first project in my journey into iOS development. The code is a little messy to be completely honest but everything works as expected and it looks pretty good in the scheme of things. Download it [here](https://itunes.apple.com/us/app/fat-cat-rhyming-game/id1039647698?mt=8)
 
-![Fat Cat Sreenshot 1](/Screenshots/392x696bb.jpg?raw=true "Fat Cat Sreenshot 1") ![Fat Cat Sreenshot 2](/Screenshots/392x696bb-1.jpg?raw=true "Fat Cat Sreenshot 2") ![Fat Cat Sreenshot 3](/Screenshots/392x696bb-2.jpg?raw=true "Fat Cat Sreenshot 3") ![Fat Cat Sreenshot 4](/Screenshots/392x696bb-3.jpg?raw=true "Fat Cat Sreenshot 4")
+## ⚠️ Legacy Codebase Notice
+
+This project was built with **Swift 2.0** and **iOS 8** in 2015. It contains deprecated APIs that require modernization to run on current iOS versions:
+- **iAd framework** (removed by Apple)
+- **Social framework** (deprecated)
+- **Legacy Swift syntax** (++, old error handling, etc.)
+
+See the code analysis documentation for a full list of modernization needs.
+
+![Fat Cat Screenshot 1](/Screenshots/392x696bb.jpg?raw=true "Fat Cat Screenshot 1") ![Fat Cat Screenshot 2](/Screenshots/392x696bb-1.jpg?raw=true "Fat Cat Screenshot 2") ![Fat Cat Screenshot 3](/Screenshots/392x696bb-2.jpg?raw=true "Fat Cat Screenshot 3") ![Fat Cat Screenshot 4](/Screenshots/392x696bb-3.jpg?raw=true "Fat Cat Screenshot 4")
 
 
 
@@ -17,11 +26,58 @@ This was my first project in my journey into iOS development. The code is a litt
 - [x] MVC Framework
 - [x] Social sharing features
 - [x] Autolayout friendly
+- [x] 8 levels with 20 puzzles each
+- [x] Core Data for game progress tracking
+- [x] Progressive level unlocking system
+- [x] Audio feedback for correct answers
 
-## Requirements
+## Tech Stack
+
+- **Language**: Swift 2.0 (legacy - requires migration to Swift 5+)
+- **Persistence**: Core Data
+- **Data Format**: JSON for level content
+- **Architecture**: MVC (Model-View-Controller)
+
+## Original Requirements (2015)
 
 - iOS 8.0+
 - Xcode 7.3
+
+## Current Requirements (for modernization)
+
+- iOS 13.0+ recommended
+- Xcode 14+
+- Swift 5.x migration needed
+
+## Project Structure
+
+```
+FatCat/
+├── AppDelegate.swift          # App lifecycle & Core Data stack
+├── ViewControllers/
+│   ├── HomeScreenVC.swift     # Main menu
+│   ├── LevelSelectVC.swift    # Level selection table
+│   ├── StageSelectVC.swift    # Puzzle selection grid
+│   ├── PlayScreenVC.swift     # Main gameplay
+│   ├── HintScreenVC.swift     # Hint purchase/display
+│   └── LevelCompletedVC.swift # Level completion & sharing
+├── Models/
+│   ├── GameData.swift         # Core Data entity (completion tracking)
+│   └── LevelData.swift        # Level metadata struct
+├── Data/
+│   └── Level[1-8]JSON.json    # Puzzle content (160 total)
+└── GlobalConstants.swift      # Color themes & user defaults keys
+```
+
+## Known Issues & Technical Debt
+
+- Force unwrapping throughout (50+ instances)
+- iAd framework no longer functional
+- Social framework deprecated
+- Core Data saves in tight loops (performance issue)
+- No IAP receipt validation (security risk)
+- Duplicate code for level colors and JSON loading
+- Magic numbers (18, 20) should be constants
 
 ## Meta
 
